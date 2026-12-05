@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin
 
 # where to start crawling
-root = "https://www.goodreads.com"
+root = "https://info.cern.ch/hypertext/WWW/TheProject.html"
 
 agenda = [root] # what to crawl next
 
@@ -30,3 +30,5 @@ while agenda:
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if (target == root or target.startswith(root + "/")):
             print("Found ", target)
+
+    agenda.append(target)
