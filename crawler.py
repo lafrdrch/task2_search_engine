@@ -28,7 +28,6 @@ while agenda:
 
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
-        if (target == root or target.startswith(root + "/")):
+        if (target == root or target.startswith(root + "/") and target not in agenda):
             print("Found ", target)
-
-    agenda.append(target)
+            agenda.append(target)
