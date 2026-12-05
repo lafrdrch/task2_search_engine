@@ -9,9 +9,26 @@ server = urlparse(root).netloc
 
 agenda = [root] # what to crawl next
 visited = set() # what has already been crawled
-index = {}
-while agenda and len(visited) <=1000:
+index: dict[str,list[str]]={}
+def search(words):
+    if not words:
+        print("not words")
+        return []
+    query= " ".join(words).lower()
+    query_words = re.findall(r"[a-zäöüß0-9]+", query)
+    first_links= index.get(query_words[0],[])
+    links_set= set(first_links)
+    print(f"list vor for {list(links_set)}")
+    for w in query_words[1:]:
+        links_set &= set(index.get(w,[]))
+        if not links_set:
+            print("not return")
+            return []
+    return list(links_set)
+
+while agenda and len(visited) <=30:
     url = agenda.pop()
+    visited.add(url)
 
     # Get the page
     r = requests.get(
@@ -32,7 +49,11 @@ while agenda and len(visited) <=1000:
     text= soup.get_text(separator = " ",strip= True).lower() 
     text_re= set(re.findall(r"[a-zäöüß0-9]+",text))
     for word in text_re:
-        if 
+        if word in index:
+            if r.url not in index[word]:
+                index[word].append(r.url)
+        else:
+            index[word]=[r.url]
     for link in soup.select("a[href]"): 
 
         # Get the absolute URL of the link, and remove any fragment (the part after #)
@@ -40,5 +61,8 @@ while agenda and len(visited) <=1000:
         if (urlparse(target).netloc.lower() == server.lower() and target not in visited):
             print("Found ", target)
             agenda.append(target)
-            visited.add(target) # mark this URL as visited
-    
+            
+
+suche=search(["books","winter"])
+print(f"agreee{index["winter"]}")
+print(f"Deine Suche ergab: {suche}")
