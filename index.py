@@ -11,7 +11,7 @@ from whoosh.fields import *
 schema = Schema(title=TEXT(stored=True), content=TEXT)
 
 # Create an index in the directory indexdr (the directory must already exist!)
-ix = create_in("indexdir", schema)
+ix = create_in("indexwir", schema)
 writer = ix.writer()
 
 # now let's add some texts (=documents)
