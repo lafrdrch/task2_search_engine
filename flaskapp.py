@@ -5,14 +5,14 @@ app = Flask(__name__)
 lastrev="none"
 
 @app.route("/")
-def start():
-    return render_template('start.html')
+def home():
+    return render_template('home.html')
 
-@app.route("/reversed")
-def reversed():
+@app.route("/search")
+def search():
     global lastrev
     rev = request.args['rev'][::-1]
-    resp= render_template('reversed.html', rev=rev, lastrev=lastrev)
+    resp= render_template('search.html', rev=rev, lastrev=lastrev)
     lastrev=rev
     return resp
 
