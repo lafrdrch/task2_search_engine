@@ -44,7 +44,7 @@ def crawler (root, crawllimit):
                 headers={"User-Agent": "AIWebPageCheck/1.0"},
                 timeout=15,
             )
-        except TimeoutError:
+        except requests.exceptions.Timeout:
             print(f"The following URL reached a Timeout: {url}")
             continue
 
@@ -61,13 +61,13 @@ def crawler (root, crawllimit):
         title = soup.title.get_text(strip=True) if soup.title else "No title"
         #text_re= set(re.findall(r"[a-zäöüß0-9]+",text))
 
-        documents.append({"title":title,"content": text,"url": r.url})
+        documents.append({"title":title,"content": text,"url": url})
         for link in soup.select("a[href]"): 
 
             # Get the absolute URL of the link, and remove any fragment (the part after #)
             target, _ = urldefrag(urljoin(r.url, link["href"]))
             if (urlparse(target).netloc.lower() == server.lower() and target not in visited and target not in agenda):
-                print("Found ", target)
+                #print("Found ", target)
                 agenda.append(target)
     return documents
                 

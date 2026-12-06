@@ -17,7 +17,7 @@ writer = ix.writer()
 
 # now let's add some texts (=documents)
 root = "https://www.goodreads.com"
-documents= crawler(root,30)
+documents= crawler(root,100)
 for doc in documents:
     writer.add_document(title=doc["title"],content = doc["content"],url=doc["url"])
 '''
@@ -32,7 +32,7 @@ writer.commit()
 from whoosh.qparser import QueryParser
 with ix.searcher() as searcher:
     # find entries with the words 'first' AND 'last'
-    query = QueryParser("content", ix.schema).parse("books agree")
+    query = QueryParser("content", ix.schema).parse("Gilmore")
     results = searcher.search(query)
 
     # print all results
