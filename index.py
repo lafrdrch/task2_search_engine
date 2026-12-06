@@ -32,12 +32,14 @@ writer.commit()
 from whoosh.qparser import QueryParser
 with ix.searcher() as searcher:
     # find entries with the words 'first' AND 'last'
-    query = QueryParser("content", ix.schema).parse("Fantasy Romance")
+    query = QueryParser("content", ix.schema).parse("Romantic")
     results = searcher.search(query)
 
     # print all results
+    print(f"Your search got {len(results)} search results")
     for r in results:
         print(r)
+
 print("Anzahl Dokumente im Index:", ix.doc_count())
 with ix.reader() as reader:
     print("Anzahl eindeutiger Terme in content:", len(list(reader.lexicon("content"))))
