@@ -13,21 +13,25 @@ schema = Schema(title=TEXT(stored=True), content=TEXT, url=ID(stored=True))
 
 # Create an index in the directory indexdr (the directory must already exist!)
 ix = create_in("indexwir", schema)
-writer = ix.writer()
+def index():
 
-# now let's add some texts (=documents)
-root = "https://www.goodreads.com"
-documents= crawler(root,100)
-for doc in documents:
-    writer.add_document(title=doc["title"],content = doc["content"],url=doc["url"])
-'''
-writer.add_document(title=u"First document", content=u"This is the first document we've added!")
-writer.add_document(title=u"Second document", content=u"The second one is even more interesting!")
-writer.add_document(title=u"Songtext", content=u"Music was my first love and it will be the last")
-'''
-# write the index to the disk
-writer.commit()
+    writer = ix.writer()
 
+    # now let's add some texts (=documents)
+    root = "https://www.goodreads.com"
+    documents= crawler(root,100)
+    for doc in documents:
+        writer.add_document(title=doc["title"],content = doc["content"],url=doc["url"])
+    '''
+    writer.add_document(title=u"First document", content=u"This is the first document we've added!")
+    writer.add_document(title=u"Second document", content=u"The second one is even more interesting!")
+    writer.add_document(title=u"Songtext", content=u"Music was my first love and it will be the last")
+    '''
+    # write the index to the disk
+    writer.commit()
+    return ix
+
+'''
 # Retrieving data
 from whoosh.qparser import QueryParser
 with ix.searcher() as searcher:
@@ -48,4 +52,4 @@ with ix.searcher() as searcher:
     for doc_num, fields in enumerate(searcher.documents()):
         print(doc_num, fields.get("title"), "->", fields.get("url"))
         
-       
+      ''' 
