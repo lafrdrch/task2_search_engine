@@ -49,7 +49,7 @@ def crawler (root, crawllimit):
             continue
 
         # Check the status code and skip if not 200 OK
-        print("Get", r.status_code, r.url)
+        #print("Get", r.status_code, r.url)
         if r.status_code != 200:
             continue
         if "text/html" not in r.headers.get("Content-Type", ""): # check for HTML content type

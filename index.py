@@ -32,7 +32,7 @@ writer.commit()
 from whoosh.qparser import QueryParser
 with ix.searcher() as searcher:
     # find entries with the words 'first' AND 'last'
-    query = QueryParser("content", ix.schema).parse("Gilmore")
+    query = QueryParser("content", ix.schema).parse("Fantasy Romance")
     results = searcher.search(query)
 
     # print all results
