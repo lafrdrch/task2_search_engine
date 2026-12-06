@@ -34,7 +34,7 @@ def crawler (root, crawllimit):
     visited = set() # what has already been crawled
     documents= []
     while agenda and len(visited) <=crawllimit:
-        url = agenda.pop()
+        url = agenda.pop(0)
         visited.add(url)
 
         # Get the page

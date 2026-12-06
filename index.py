@@ -38,4 +38,12 @@ with ix.searcher() as searcher:
     # print all results
     for r in results:
         print(r)
+print("Anzahl Dokumente im Index:", ix.doc_count())
+with ix.reader() as reader:
+    print("Anzahl eindeutiger Terme in content:", len(list(reader.lexicon("content"))))
+
+with ix.searcher() as searcher:
+    for doc_num, fields in enumerate(searcher.documents()):
+        print(doc_num, fields.get("title"), "->", fields.get("url"))
         
+       
