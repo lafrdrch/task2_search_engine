@@ -10,8 +10,8 @@
         {% for item in rev %}
             <a href="{{item["url"]}}">{{item["title"]}}</a>
             <div class="result-url">{{ item["url"] }}</div>
-            {% if item["content"] %}
-                <p class="result-content">{{ item["content"] }}</p>
+            {% if item["excerpt"] %}
+                <p class="result-excerpt">{{ item["excerpt"] }}</p>
             {% endif %}
         {% endfor %}
         </li>
