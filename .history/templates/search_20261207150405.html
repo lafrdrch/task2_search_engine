@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>SearchApp</title>
+    </head>
+    <body>
+        <h1>Search results</h1>
+        <p>Your search got {{ rev|length }} search results</p>
+        <ul>
+        {% for item in rev %}
+            <li><a href="{{item["url"]}}">{{item["title"]}}</a></li>
+            {% if item["snippet"] %}
+                <p class="result-snippet">{{ item["snippet"] }}</p>
+            {% endif %}
+        {% endfor %}
+        </ul>
+        <p>{{rev}}</p>
+        <p>Last rev was: {{lastrev}}</p>
+    </body>
+</html>

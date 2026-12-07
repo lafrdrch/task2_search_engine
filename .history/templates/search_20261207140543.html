@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>SearchApp</title>
+    </head>
+    <body>
+        <h1>Search results</h1>
+        <p>Your search got {{ rev|length }} search results</p>
+        <ul>
+            <li><a href="{{rev[0]["url"]}}">{{rev[0]["title"]}}</a></li>
+        </ul>
+        <p>{{rev}}</p>
+        <p>Last rev was: {{lastrev}}</p>
+    </body>
+</html>
