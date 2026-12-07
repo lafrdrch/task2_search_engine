@@ -6,14 +6,15 @@
     <body>
         <h1>Search results</h1>
         <p>Your search got {{ rev|length }} search results</p>
-        <ul>
+        <li>
         {% for item in rev %}
-            <li><a href="{{item["url"]}}">{{item["title"]}}</a></li>
+            <a href="{{item["url"]}}">{{item["title"]}}</a>
+            <div class="result-url">{{ item["url"] }}</div>
             {% if item["snippet"] %}
                 <p class="result-snippet">{{ item["snippet"] }}</p>
             {% endif %}
         {% endfor %}
-        </ul>
+        </li>
         <p>{{rev}}</p>
         <p>Last rev was: {{lastrev}}</p>
     </body>
