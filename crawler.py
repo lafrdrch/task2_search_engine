@@ -29,7 +29,7 @@ def search(words):
 '''
 def crawler (root, crawllimit):
     server = urlparse(root).netloc
-
+    unwanted= ["/about","/jobs","/adprefs","/ccbaprefs","/help","/user","/advertisers","/review","/ap/signin","/ap/register"]
     agenda = [root] # what to crawl next
     visited = set() # what has already been crawled
     documents= []
@@ -62,10 +62,14 @@ def crawler (root, crawllimit):
         #text_re= set(re.findall(r"[a-zäöüß0-9]+",text))
 
         documents.append({"title":title,"content": text,"url": url})
+        
         for link in soup.select("a[href]"): 
-
+            
             # Get the absolute URL of the link, and remove any fragment (the part after #)
             target, _ = urldefrag(urljoin(r.url, link["href"]))
+            path = urlparse(target).path.lower()
+            if any(p in path for p in unwanted):
+                continue
             if (urlparse(target).netloc.lower() == server.lower() and target not in visited and target not in agenda):
                 #print("Found ", target)
                 agenda.append(target)
