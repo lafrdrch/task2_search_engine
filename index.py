@@ -53,3 +53,6 @@ with ix.searcher() as searcher:
         print(doc_num, fields.get("title"), "->", fields.get("url"))
         
       ''' 
+if __name__ == "__main__":
+    ix=index()
+    print(f"Number of documents in index: {ix.doc_count()}")
