@@ -22,7 +22,11 @@ def search():
             # print all results
             print(f"Your search got {len(results)} search results")
             for r in results:
-                search_result.append({"title": r.get("title"), "url": r.get("url")})
+                full_content = r.get("content") or ""
+                excerpt = full_content[:150].strip()
+                if len(full_content) > 150:
+                    excerpt += "..."
+                search_result.append({"title": r.get("title"), "url": r.get("url"), "excerpt": excerpt})
 
     print("Anzahl Dokumente im Index:", ix.doc_count())
     with ix.reader() as reader:
