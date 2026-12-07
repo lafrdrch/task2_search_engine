@@ -9,6 +9,9 @@
         <ul>
         {% for item in rev %}
             <li><a href="{{item["url"]}}">{{item["title"]}}</a></li>
+            {% if item["snippet"] %}
+                <p class="result-snippet">{{ item["snippet"] }}</p>
+            {% endif %}
         {% endfor %}
         </ul>
         <p>{{rev}}</p>
