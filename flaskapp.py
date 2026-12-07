@@ -13,15 +13,16 @@ def home():
 def search():
     # Retrieving data
     search_result=[]
+    q=request.args.get("q", "").strip()
     with ix.searcher() as searcher:
-        # find entries with the words 'first' AND 'last'
-        query = QueryParser("content", ix.schema).parse("Romantic")
-        results = searcher.search(query)
+        if q:
+            query = QueryParser("content", ix.schema).parse(q)
+            results = searcher.search(query)
 
-        # print all results
-        print(f"Your search got {len(results)} search results")
-        for r in results:
-            search_result.append({"title": r.get("title"), "url": r.get("url")})
+            # print all results
+            print(f"Your search got {len(results)} search results")
+            for r in results:
+                search_result.append({"title": r.get("title"), "url": r.get("url")})
 
     print("Anzahl Dokumente im Index:", ix.doc_count())
     with ix.reader() as reader:
@@ -30,7 +31,7 @@ def search():
     with ix.searcher() as searcher:
         for doc_num, fields in enumerate(searcher.documents()):
             print(doc_num, fields.get("title"), "->", fields.get("url"))     
-    return render_template('search.html', rev=search_result, lastrev="idk")
+    return render_template('search.html', rev=search_result, lastrev=q)
 
 if __name__ == "__main__":
     app.run(debug=True)
