@@ -29,9 +29,8 @@ def search():
 
     with ix.searcher() as searcher:
         for doc_num, fields in enumerate(searcher.documents()):
-            print(doc_num, fields.get("title"), "->", fields.get("url"))
-    resp = render_template('search.html', rev=search_result, lastrev="idk")        
-    return resp
+            print(doc_num, fields.get("title"), "->", fields.get("url"))     
+    return render_template('search.html', rev=search_result, lastrev="idk")
 
 if __name__ == "__main__":
     app.run(debug=True)
