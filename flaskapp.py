@@ -16,7 +16,7 @@ def search():
     q=request.args.get("q", "").strip()
     with ix.searcher() as searcher:
         if q:
-            query = QueryParser("contentgi", ix.schema).parse(q)
+            query = QueryParser("content", ix.schema).parse(q)
             results = searcher.search(query)
 
             # print all results
