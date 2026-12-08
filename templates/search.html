@@ -9,8 +9,8 @@
         <ul>
         {% for item in rev %}
             <li>
-                <a href="{{item["url"]}}">{{item["title"]}}</a>
-                <div class="result-url">{{ item["url"] }}</div>
+                <div class="result-title">{{item["title"]}}</div>
+                <a class="result-url" href="{{item["url"]}}">{{ item["url"] }}</a>
                 {% if item["excerpt"] %}
                     <p class="result-excerpt">{{ item["excerpt"] | safe }}</p>
                 {% endif %}
