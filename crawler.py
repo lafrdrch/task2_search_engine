@@ -68,6 +68,7 @@ def crawler (root, crawllimit):
                     description = candidate.lower()
                     break
         main_node= soup.select_one('[class*="mainContent"]') or soup.find("main") or soup.find("article") or soup.body
+        print(f"Main_node: {main_node.get("class") if main_node else None}")
         if main_node:
             for tag in main_node.find_all(["nav", "header", "footer", "script", "style", "aside"]):
                 tag.decompose()
