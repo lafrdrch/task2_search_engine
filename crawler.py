@@ -57,6 +57,16 @@ def crawler (root, crawllimit):
 
         # Parse the page and find all links
         soup = BeautifulSoup(r.content, "html.parser")
+        og_desc = soup.find("meta", attrs={"property": "og:description"})
+        meta_desc = soup.find("meta", attrs={"name": "description"})
+
+        description = ""
+        for meta_tag in (og_desc, meta_desc):
+            if meta_tag and meta_tag.get("content"):
+                candidate = meta_tag.get("content").strip()
+                if candidate:
+                    description = candidate.lower()
+                    break
         main_node= soup.find("main") or soup.find("article") or soup.body
         if main_node:
             for tag in main_node.find_all(["nav", "header", "footer", "script", "style", "aside"]):
@@ -67,7 +77,7 @@ def crawler (root, crawllimit):
         title = soup.title.get_text(strip=True) if soup.title else "No title"
         #text_re= set(re.findall(r"[a-zäöüß0-9]+",text))
 
-        documents.append({"title":title,"content": text,"url": url})
+        documents.append({"title":title,"content": text,"description" : description, "url": url})
         
         for link in soup.select("a[href]"): 
             

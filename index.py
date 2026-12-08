@@ -9,7 +9,7 @@ from crawler import crawler
 #
 # The "stored" attribute is used for all parts that we want to be able to fully retrieve from the index
 #
-schema = Schema(title=TEXT(stored=True), content=TEXT(stored=True), url=ID(stored=True))
+schema = Schema(title=TEXT(stored=True), content=TEXT(stored=True), description= TEXT(stored=True),url=ID(stored=True))
 
 # Create an index in the directory indexdr (the directory must already exist!)
 ix = create_in("indexwir", schema)
@@ -19,9 +19,9 @@ def index():
 
     # now let's add some texts (=documents)
     root = "https://www.goodreads.com/genres"
-    documents= crawler(root,100)
+    documents= crawler(root,50)
     for doc in documents:
-        writer.add_document(title=doc["title"],content = doc["content"],url=doc["url"])
+        writer.add_document(title=doc["title"],content = doc["content"],description = doc["description"],url=doc["url"])
     '''
     writer.add_document(title=u"First document", content=u"This is the first document we've added!")
     writer.add_document(title=u"Second document", content=u"The second one is even more interesting!")
