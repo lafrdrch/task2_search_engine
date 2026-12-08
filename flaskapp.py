@@ -16,7 +16,7 @@ def search():
     q=request.args.get("q", "").strip()
     with ix.searcher() as searcher:
         if q:
-            query = QueryParser("content", ix.schema).parse(q)
+            query = QueryParser("contentgi", ix.schema).parse(q)
             results = searcher.search(query)
 
             # print all results
@@ -26,8 +26,8 @@ def search():
                 excerpt = r.get("description") #results.highlighter.highlight_hit(r, "content")
                 if not excerpt:
                     full_content = r.get("content") or ""
-                    excerpt = full_content[:150].strip()
-                    if len(full_content) > 150:
+                    excerpt = full_content[:250].strip()
+                    if len(full_content) > 250:
                         excerpt += "..."
             
                 search_result.append({"title": r.get("title"), "url": r.get("url"), "excerpt": excerpt})
