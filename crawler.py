@@ -57,7 +57,13 @@ def crawler (root, crawllimit):
 
         # Parse the page and find all links
         soup = BeautifulSoup(r.content, "html.parser")
-        text= soup.get_text(separator = " ",strip= True).lower()
+        main_node= soup.find("main") or soup.find("article") or soup.body
+        if main_node:
+            for tag in main_node.find_all(["nav", "header", "footer", "script", "style", "aside"]):
+                tag.decompose()
+            text= main_node.get_text (separator= " ", strip=True).lower()
+        else:
+            text= soup.get_text(separator = " ",strip= True).lower()
         title = soup.title.get_text(strip=True) if soup.title else "No title"
         #text_re= set(re.findall(r"[a-zäöüß0-9]+",text))
 
