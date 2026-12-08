@@ -9,10 +9,10 @@
         <form action='search' method='get'>
             <input name='q' type='text'>
             <button type="submit">Search</button>
-        </div>
         </form> 
         <h1>Search results</h1>
         <p>Your search got {{ rev|length }} search results</p>
+        </div>
         <ul>
         {% for item in rev %}
             <li>
