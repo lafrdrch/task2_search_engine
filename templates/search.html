@@ -30,14 +30,14 @@
                 border-radius: 8px;
             }
 
-            .results-list {
-                list-style-type: none;
-                padding-left: 1;
-            }
-
             .result-count {
                 padding: 1rem 1.25rem;
                 margin-bottom: 1.25rem;
+            }
+
+            .results-list {
+                list-style-type: none;
+                padding-left: 0;
             }
 
             .result-item {
@@ -82,8 +82,8 @@
                 </form> 
                 <h1>Search results</h1>
             </div>
+            <p class="result-count">Your search got {{ rev|length }} search results</p>
             <ul class="results-list">
-            <p> Your search got {{ rev|length }} search results</p>
                 {% for item in rev %}
                     <li class="result-item">
                         <h2 class="result-title">{{item["title"]}}</h2>
