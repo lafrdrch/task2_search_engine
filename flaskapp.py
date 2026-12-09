@@ -16,14 +16,15 @@ parser=MultifieldParser(
         "content":1.0
     },
 )
-parser.add_plugin(FuzzyTermPlugin())
+parser.add_plugin(FuzzyTermPlugin()) #add the fuzzy matching plugin so small typos still lead to a result
 
-#Homepage -> See home.html in templates folder
+
+"""Homepage -> See home.html in templates folder"""
 @app.route("/")
 def home():
     return render_template('home.html')
 
-#Search page-> See search.html in templates folder
+"""Search page-> See search.html in templates folder"""
 @app.route("/search")
 def search():
     # Retrieving data
