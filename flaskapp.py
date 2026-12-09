@@ -1,10 +1,22 @@
 from flask import Flask, request, render_template
-from whoosh.qparser import QueryParser
+from whoosh.qparser import MultifieldParser, FuzzyTermPlugin
 from whoosh.index import open_dir
 app = Flask(__name__)
 
 #open the index as ix
 ix = open_dir("indexwir")
+
+#create a Multifield parser
+parser=MultifieldParser(
+    ["title","description","content"],   #search all fields
+    schema=ix.schema,
+    fieldboosts={        #to prioritize hits in title, then description, then content
+        "title":3.0,
+        "description":2.0,
+        "content":1.0
+    },
+)
+parser.add_plugin(FuzzyTermPlugin())
 
 #Homepage -> See home.html in templates folder
 @app.route("/")
@@ -16,10 +28,22 @@ def home():
 def search():
     # Retrieving data
     search_result=[] #empty results list
+    function_words= ["AND","OR","NOT","and","or","not"] #filter out words that fulfil a function in the query
     q=request.args.get("q", "").strip() # get the query
     with ix.searcher() as searcher:
         if q:
-            query = QueryParser("content", ix.schema).parse(q) #turn the query into an internal query depending on the schema,in this case searching content 
+            """This block allows the fuzzy matching plug in to work."""
+            qsplit=q.split() # to get all words from the query
+            newq=[] #empty list for new query words
+            for word in qsplit:
+                if "~" not in word and word not in function_words: #if there is no tilde and it is not a function word we add the tilde
+                    newq.append(word+"~")
+                else:
+                    newq.append(word)
+            correct_q=" ".join(newq) #we join the list back to a string and use that to form the query 
+
+            query = parser.parse(correct_q) #turn the query into an internal query depending on the schema,in this case searching content 
+            
             results = searcher.search(query, limit=None) #No limit so that all results are displayed
 
             """maybe ignore this!!!"""
@@ -27,14 +51,12 @@ def search():
             
             for r in results: #for every search result
                 excerpt = r.get("description") #get the description
+                if not excerpt:  #if there was no description, use a shortened version of the full content
+                    full_content = r.get("content") or ""
+                    excerpt=full_content
                 if len(excerpt) > 250:  #shorten it and add dots if the excerpt is longer than 250 
                     excerpt = excerpt[:250].strip()
                     excerpt += "..."
-                if not excerpt:  #if there was no description, use a shortened version of the full content
-                    full_content = r.get("content") or ""
-                    excerpt = full_content[:250].strip()
-                    if len(full_content) > 250:
-                        excerpt += "..."
                 #append everything to the search_result list so it can be displayed in html
                 search_result.append({"title": r.get("title"), "url": r.get("url"), "excerpt": excerpt})
 
