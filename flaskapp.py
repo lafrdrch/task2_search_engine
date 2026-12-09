@@ -17,7 +17,7 @@ def search():
     with ix.searcher() as searcher:
         if q:
             query = QueryParser("content", ix.schema).parse(q)
-            results = searcher.search(query)
+            results = searcher.search(query, limit=None)
 
             # print all results
             print(f"Your search got {len(results)} search results")
