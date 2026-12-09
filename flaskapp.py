@@ -24,6 +24,9 @@ def search():
             
             for r in results:
                 excerpt = r.get("description") #results.highlighter.highlight_hit(r, "content")
+                if len(excerpt) > 250:
+                    excerpt = excerpt[:250].strip()
+                    excerpt += "..."
                 if not excerpt:
                     full_content = r.get("content") or ""
                     excerpt = full_content[:250].strip()

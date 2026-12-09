@@ -70,9 +70,9 @@ def crawler (root, crawllimit):
         '''
         x=""
         description_tag=None
-        main_node= soup.select_one('[class*="mainContent"],[data-testid="description"]') or soup.find("main") or soup.find("article") or soup.body
+        main_node= soup.select_one('[class*="mainContent"]') or soup.find("main") or soup.find("article") or soup.body
         if main_node:
-            description_tag= main_node.select_one('[class*="description"]')
+            description_tag= main_node.select_one('.mediumText.reviewText,[class*="description"],[data-testid="description"]')
             if description_tag:
                 x=description_tag.get_text(separator= " ",strip= True)
         if description_tag and x!="":
