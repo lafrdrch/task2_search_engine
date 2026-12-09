@@ -59,7 +59,7 @@ def crawler (root, crawllimit):
         soup = BeautifulSoup(r.content, "html.parser")
         og_desc = soup.find("meta", attrs={"property": "og:description"})
         meta_desc = soup.find("meta", attrs={"name": "description"})
-
+        '''
         description = ""
         for meta_tag in (og_desc, meta_desc):
             if meta_tag and meta_tag.get("content"):
@@ -67,7 +67,28 @@ def crawler (root, crawllimit):
                 if candidate:
                     description = candidate.lower()
                     break
+        '''
+        x=""
+        description_tag=None
         main_node= soup.select_one('[class*="mainContent"]') or soup.find("main") or soup.find("article") or soup.body
+        if main_node:
+            description_tag= main_node.select_one('[class*="description"]')
+            if description_tag:
+                x=description_tag.get_text(separator= " ",strip= True)
+        if description_tag and x!="":
+            description=x
+            print(f"description found {description}")
+        else:
+            og_desc = soup.find("meta", attrs={"property": "og:description"})
+            meta_desc = soup.find("meta", attrs={"name": "description"}) 
+            description = ""
+            for meta_tag in (og_desc, meta_desc):
+                if meta_tag and meta_tag.get("content"):
+                    candidate = meta_tag.get("content").strip()
+                    if candidate:
+                        description = candidate
+                        break
+
         print(f"Main_node: {main_node.get("class") if main_node else None}")
         if main_node:
             for tag in main_node.find_all(["nav", "header", "footer", "script", "style", "aside"]):
