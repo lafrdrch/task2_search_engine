@@ -11,9 +11,9 @@ parser=MultifieldParser(
     ["title","description","content"],   #search all fields
     schema=ix.schema,
     fieldboosts={        #to prioritize hits in title, then description, then content
-        "title":3.0,
-        "description":2.0,
-        "content":1.0
+        "title":4.0,
+        "description":2.5,
+        "content":0.5
     },
 )
 parser.add_plugin(FuzzyTermPlugin()) #add the fuzzy matching plugin so small typos still lead to a result
@@ -46,6 +46,12 @@ def search():
             query = parser.parse(correct_q) #turn the query into an internal query depending on the schema,in this case searching content 
             
             results = searcher.search(query, limit=None) #No limit so that all results are displayed
+            for hit in results:
+                print(hit["title"])
+                #            Assume "content" field is stored
+                print(hit.highlights("content"))
+                print(hit.highlights("title"))
+                print(hit.highlights("description"))
 
             """maybe ignore this!!!"""
             #print(f"Your search got {len(results)} search results") 
