@@ -30,10 +30,6 @@
                 border-radius: 8px;
             }
 
-            .results-section {
-                text-align: left;
-            }
-
             .results-list {
                 list-style-type: none;
                 padding-left: 0;
@@ -76,14 +72,13 @@
             <div class= "search-section">
                 <h1>What are you searching?</h1>
                 <form class="search-bar" action='search' method='get'>
-                    <input name='q' type='text' value='{{ q or "" }}''>
+                    <input name='q' type='text' value='{{ q or "" }}'>
                     <button type="submit">Search</button>
                 </form> 
-            </div>
-            <div class="results-section">
                 <h1>Search results</h1>
-                <p>Your search got {{ rev|length }} search results</p>
-                <ul class="results-list">
+            </div>
+            <ul class="results-list">
+            <p>Your search got {{ rev|length }} search results</p>
                 {% for item in rev %}
                     <li class="result-item">
                         <h2 class="result-title">{{item["title"]}}</h2>
@@ -93,9 +88,8 @@
                         {% endif %}
                     </li>
                 {% endfor %}
-                </ul>
-                <p>Your last search was: {{lastrev}}</p>
-            </div>
+            </ul>
+            <p>Your last search was: {{lastrev}}</p>
         </div>
     </body>
 </html>
