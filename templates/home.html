@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <!-- scaling the layout to also fit smaller devices-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>ReverseApp</title>
          <style>
+
+            /* centering the main page container and constraining the width of the content*/
             .page-container {
                 max-width: 720px;
                 margin: 0 auto;
                 padding: 1.5rem 1rem;
             }
-
+            
+            /* centering the search section*/
             .search-section {
                 text-align: center;
                 margin-bottom: 2rem;
             }
-
+            
+            /* displaying the search bar and button side by side*/
             .search-bar {
                 display: flex;
                 gap: 0.5rem;
@@ -22,6 +27,7 @@
                 margin: 0 auto;
             }
 
+            /* letting the text input fill remaining horizontal space next to the search button*/
             .search-bar input[type="text"] {
                 flex: 1;
                 padding: 0.65rem 0.9rem;
@@ -32,6 +38,8 @@
         </style>
     </head>
     <body>
+        <!-- displaying the search bar and button -->
+        <!-- sending the submitted search via HTTP GET to the search page-->
         <div class="page-container"> 
             <div class= "search-section">
                 <h1>What are you searching?</h1>
