@@ -1,8 +1,39 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>SearchApp</title>
         <style>
+            .page-container {
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 1.5rem 1rem;
+            }
+
+            .search-section {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+
+            .search-bar {
+                display: flex;
+                gap: 0.5rem;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .search-bar input[type="text"] {
+                flex: 1;
+                padding: 0.65rem 0.9rem;
+                font-size: 1rem;
+                border: 1px solid #b0bbc8ff;
+                border-radius: 8px;
+            }
+
+            .results-section {
+                text-align: left;
+            }
+
             .results-list {
                 list-style-type: none;
                 padding-left: 0;
@@ -10,26 +41,30 @@
         </style>
     </head>
     <body>
-        <div style= "text-align: center;"> 
-        <h1>What are you searching?</h1>
-        <form action='search' method='get'>
-            <input name='q' type='text'>
-            <button type="submit">Search</button>
-        </form> 
-        <h1>Search results</h1>
-        <p>Your search got {{ rev|length }} search results</p>
-        <ul class="results-list">
-        {% for item in rev %}
-            <li>
-                <h2 class="result-title">{{item["title"]}}</h2>
-                <a class="result-url" href="{{item["url"]}}">{{ item["url"] }}</a>
-                {% if item["excerpt"] %}
-                    <p class="result-excerpt">{{ item["excerpt"] | safe }}</p>
-                {% endif %}
-            </li>
-        {% endfor %}
-        </ul>
-        <p>Your last search was: {{lastrev}}</p>
+        <div class="page-container"> 
+            <div class= "search-section">
+                <h1>What are you searching?</h1>
+                <form class="search-bar" action='search' method='get'>
+                    <input name='q' type='text' value="{{ q or '' }}">
+                    <button type="submit">Search</button>
+                </form> 
+            </div>
+            <div class="results-section">
+                <h1>Search results</h1>
+                <p>Your search got {{ rev|length }} search results</p>
+                <ul class="results-list">
+                {% for item in rev %}
+                    <li>
+                        <h2 class="result-title">{{item["title"]}}</h2>
+                        <a class="result-url" href="{{item["url"]}}">{{ item["url"] }}</a>
+                        {% if item["excerpt"] %}
+                            <p class="result-excerpt">{{ item["excerpt"] | safe }}</p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+                <p>Your last search was: {{lastrev}}</p>
+            </div>
         </div>
     </body>
 </html>

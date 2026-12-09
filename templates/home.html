@@ -1,15 +1,45 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>ReverseApp</title>
+         <style>
+            .page-container {
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 1.5rem 1rem;
+            }
+
+            .search-section {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+
+            .search-bar {
+                display: flex;
+                gap: 0.5rem;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .search-bar input[type="text"] {
+                flex: 1;
+                padding: 0.65rem 0.9rem;
+                font-size: 1rem;
+                border: 1px solid #b0bbc8ff;
+                border-radius: 8px;
+            }
+        </style>
     </head>
     <body>
-        <div style= "text-align: center;"> 
-        <h1>What are you searching?</h1>
-        <form action='search' method='get'>
-            <input name='q' type='text'>
-            <button type="submit">Search</button>
-        </form>       
+        <div class="page-container"> 
+            <div class= "search-section">
+                <h1>What are you searching?</h1>
+                <form class="search-bar" action='search' method='get'>
+                    <input name='q' type='text' value="{{ q or '' }}">
+                    <button type="submit">Search</button>
+                </form> 
+            </div>     
         </div>
     </body>
 </html>
