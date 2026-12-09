@@ -1,6 +1,7 @@
 from flask import Flask, request, render_template
 from whoosh.qparser import MultifieldParser, FuzzyTermPlugin
 from whoosh.index import open_dir
+from whoosh.highlight import HtmlFormatter,WholeFragmenter
 app = Flask(__name__)
 
 #open the index as ix
@@ -46,15 +47,9 @@ def search():
             query = parser.parse(correct_q) #turn the query into an internal query depending on the schema,in this case searching content 
             
             results = searcher.search(query, limit=None) #No limit so that all results are displayed
-            for hit in results:
-                print(hit["title"])
-                #            Assume "content" field is stored
-                print(hit.highlights("content"))
-                print(hit.highlights("title"))
-                print(hit.highlights("description"))
+            results.formatter = HtmlFormatter() #so we can display the highlights in html
+            results.fragmenter= WholeFragmenter()
 
-            """maybe ignore this!!!"""
-            #print(f"Your search got {len(results)} search results") 
             
             for r in results: #for every search result
                 excerpt = r.get("description") #get the description
@@ -65,19 +60,22 @@ def search():
                     excerpt = excerpt[:250].strip()
                     excerpt += "..."
                 #append everything to the search_result list so it can be displayed in html
+                source_field = "description" if r.get("description") else "content" 
+                highlighted = r.highlights(source_field, text=excerpt, top=1) #to highlight a hit in the description displayed
+                excerpt = highlighted or excerpt
                 search_result.append({"title": r.get("title"), "url": r.get("url"), "excerpt": excerpt})
 
     """
     These prints are useful for seeing if the index works or not. You can put them in to see what it looks like or ignore them.
-    """
-    
     print("Number of Documents in Index:", ix.doc_count())
-    with ix.reader() as reader:
-        print("Number of unique terms in content:", len(list(reader.lexicon("content"))))
-    #returns all documents in the index with title and url
-    with ix.searcher() as searcher:
-        for doc_num, fields in enumerate(searcher.documents()):
-            print(doc_num, fields.get("title"), "->", fields.get("url"))   
+        with ix.reader() as reader:
+            print("Number of unique terms in content:", len(list(reader.lexicon("content"))))
+        #returns all documents in the index with title and url
+        with ix.searcher() as searcher:
+            for doc_num, fields in enumerate(searcher.documents()):
+                print(doc_num, fields.get("title"), "->", fields.get("url"))  
+    """
+      
 
     #returns the html template  
     return render_template('search.html', rev=search_result, lastrev=q)

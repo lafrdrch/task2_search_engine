@@ -83,6 +83,12 @@
                 font-size: 0.95rem;
                 color: #343e4bff;
             }
+            /* highlighting matched terms inside snippets */
+            strong.match {
+                font-weight: bold;
+                color: #082e17;
+            }
+            
         </style>
     </head>
     <body>
@@ -111,6 +117,7 @@
                             <!-- displaying the excerpts without any html markup included-->
                             <p class="result-excerpt">{{ item["excerpt"] | safe }}</p>
                         {% endif %}
+                        
                     </li>
                 {% endfor %}
             </ul>
