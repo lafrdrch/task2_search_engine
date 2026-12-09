@@ -15,7 +15,7 @@ def index():
 
     # now let's add some texts (=documents)
     root = "https://www.goodreads.com/genres"
-    documents= crawler(root,100)
+    documents= crawler(root,1000)
     for doc in documents:
         writer.add_document(title=doc["title"],content = doc["content"],description = doc["description"],url=doc["url"])
     
